@@ -19,8 +19,8 @@ This is my first coding project! I started learning Python about two months befo
 
 ## ✨ What's new? ✨
 
-- **Typewriter effect option:** words can appear one letter at a time
-- **Coloured text:** colour coded text
+- **Typewriter effect option:** words can appear one letter at a time, slower in moments of tension (it can be turned off at the beginning of the game)
+- **Coloured text:** dialogue, rewards, danger and magic now have their own colour
 
 ---
 
