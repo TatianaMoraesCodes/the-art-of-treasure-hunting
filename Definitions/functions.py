@@ -1,14 +1,16 @@
 game_running = True
 
+import Definitions.UI as ui
+
 def yes_no(question):
     while True:
-        answer = input(question).strip().lower()
+        answer = ui.ask(question).strip().lower()
         if answer in ("yes", "no"):
             return answer
-        print ("Just type yes or no.")
+        ui.hint("Just type yes or no.")
 
 def gameover():
     global game_running
     game_running = False
-    input ("Thanks for playing! Press Enter when you're ready to leave.")
-    exit ()
+    input(ui.AQUA + "Thanks for playing! Press Enter when you're ready to leave." + ui.RESET)
+    exit()

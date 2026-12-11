@@ -1,3 +1,5 @@
+import Definitions.UI as ui
+
 import Definitions.functions as functions
 
 class MC:
@@ -32,11 +34,11 @@ class MC:
         self.inventory[item] = self.inventory.get(item, 0) + 1
 
     def show_inventory(self):
-        print("\n" + "-" * 10)
-        print("Inventory:")
-        print("-" * 10)
+        ui.title2("\n" + "-" * 10)
+        ui.title2("Inventory:")
+        ui.title2("-" * 10)
         for item, quantity in self.inventory.items():
-            print(f"{item}: {quantity}")
+            ui.stat(f"{item}: {quantity}")
 
     def change_stat(self, stat, amount):
         allowed_stats = ("health", "stealth", "stamina", "defence","attack", "experience", "money", "level")
@@ -52,34 +54,34 @@ class MC:
                 self.experience -= 10
                 self.level += 1
                 self.health = self.max_health
-                print(f"\nLevel up! You are now level {self.level}!\nYour health has also been replenished!\n")
+                ui.reward(f"\nLevel up! You are now level {self.level}!\nYour health has also been replenished!\n")
 
     def show_stats (self):
-        print("\n" + "-" * 16)
-        print("Character Stats:")
-        print("-" * 16)
-        print(f"Name: {self.name}")
-        print(f"Health: {self.health}/{self.max_health}")
-        print(f"Stealth: {self.stealth}")
-        print(f"Stamina: {self.stamina}")
-        print(f"Defence: {self.defence}")
-        print(f"Attack: {self.attack}")
-        print(f"Level: {self.level}")
-        print(f"Experience: {self.experience}")
-        print(f"Money: {self.money}")
+        ui.title2("\n" + "-" * 16)
+        ui.title2("Character Stats:")
+        ui.title2("-" * 16)
+        ui.stat(f"Name: {self.name}")
+        ui.stat(f"Health: {self.health}/{self.max_health}")
+        ui.stat(f"Stealth: {self.stealth}")
+        ui.stat(f"Stamina: {self.stamina}")
+        ui.stat(f"Defence: {self.defence}")
+        ui.stat(f"Attack: {self.attack}")
+        ui.stat(f"Level: {self.level}")
+        ui.stat(f"Experience: {self.experience}")
+        ui.stat(f"Money: {self.money}")
 
     def check_stats (self):
         game_running = True
         while game_running:
-            print()
+            ui.typewriter()
             inv = functions.yes_no ("Would you like to check your status?\n")
             if inv == "yes":
                 self.show_stats()
-                print()
+                ui.typewriter()
                 break
             elif inv == "no":
-                input ("Press Enter to continue.")
-                print()
+                input (ui.GREY + "Press Enter to continue." + ui.RESET)
+                ui.typewriter()
                 break
 
     def check_inv (self):
@@ -88,10 +90,10 @@ class MC:
                 inv = functions.yes_no ("Would you like to check your inventory?\n")
                 if inv == "yes":
                     self.show_inventory()
-                    print()
+                    ui.typewriter()
                     break
                 elif inv == "no":
-                    input ("Press Enter to continue.")
+                    input (ui.GREY + "Press Enter to continue." + ui.RESET)
                     break
 
 

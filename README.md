@@ -2,7 +2,7 @@
 
 A cozy text adventure RPG that you play in the terminal. Follow a mysterious treasure map, meet strange characters, fight monsters, and discover where your choices lead you!
 
-This is my first coding project! I started learning Python about two months before finishing it.
+This is my first coding project! I started learning Python about two months before finishing the first version.
 
 ---
 
@@ -16,6 +16,11 @@ This is my first coding project! I started learning Python about two months befo
 - **Inventory:** collect weapons, armour, potions and some... unusual items
 - **A shop:** spend your coins wisely before heading into danger
 - **Stat checks:** how you played earlier (sneaky or fast?) affects what you can do later
+
+## ✨ What's new? ✨
+
+- **Typewriter effect option:** words can appear one letter at a time
+- **Coloured text:** colour coded text
 
 ---
 
@@ -66,6 +71,7 @@ Definitions/
     characters.py    The player class and the enemies
     combat.py        The battle system
     functions.py     Small helpers used everywhere (yes/no questions, game over)
+    UI.py            The text's colour code
 ```
 
 ---
@@ -78,14 +84,14 @@ Definitions/
 - Loops that keep asking until the player gives a valid answer.
 - Passing information between scenes (that one was a bit of a doozey, but hey... I learned).
 - Balancing a game: testing every path to make sure fights are fair and beatable (a lot of trial and error went into this one).
-- Finding and fixing a *lot* of bugs and typos! 😄
+- Finding and fixing a _lot_ of bugs and typos! 😄
+- Adding a rudimentary UI.
 
 ---
 
 ## 🔮 Future plans
 
 - **Accessibility:** numbered choices everywhere, a screen reader mode, and paced text
-- **A simple, colourful interface** that can be switched off
 - **Saving and loading** your progress
 - More tidying up of the code as I keep learning
 
