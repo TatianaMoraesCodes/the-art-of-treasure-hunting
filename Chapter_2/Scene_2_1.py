@@ -4,11 +4,13 @@ import Definitions.characters as characters
 
 import Definitions.functions as functions
 
+import Definitions.UI as ui
+
 def main(player):
     game_running = True
-    print ("\nYou decide to listen to the barkeep and go to the town armory. The smell of steel and fire fills your nostrils.")
-    print ("\n'Good day!' says the blacksmith. 'Looking to make or take some damage?'")
-    print ("\n'Both...' you say, looking at the stock.\n")
+    ui.typewriter ("\nYou decide to listen to the barkeep and go to the town armory. The smell of steel and fire fills your nostrils.")
+    ui.npc_says("\n'Good day!' says the blacksmith. 'Looking to make or take some damage?'")
+    ui.player_says("\n'Both...' you say, looking at the stock.\n")
 
     while game_running:
     
@@ -20,8 +22,10 @@ def main(player):
             weapon = "longbow"
         elif dice >= 9 and dice <= 12:
             weapon = "silver sword"
-    
-        print (f"A {weapon} catches your eye!")
+
+        article = "An" if weapon[0] in "aeiou" else "A"
+        
+        ui.typewriter(f"{article} {weapon} catches your eye!")
     
         purch1 = functions.yes_no ("Are you happy with this choice of weapon or do you want to keep browsing?\n")
         if purch1 == "yes":
@@ -29,7 +33,7 @@ def main(player):
         elif purch1 == "no":
                 continue
 
-    print (f"\nYou choose {weapon}!\n")
+    ui.typewriter (f"\nYou choose {weapon}!\n")
 
     player.add_item (weapon)
     player.weapon = weapon
@@ -49,7 +53,7 @@ def main(player):
              break
 
 
-    print ("'As for armour...', you say, looking at the available selection.")
+    ui.player_says("'As for armour...', you say, looking at the available selection.")
 
     while game_running:
     
@@ -60,7 +64,7 @@ def main(player):
         elif dice >= 6:
             armour = "light armour"
     
-        print (f"\nIt appears {armour} is available!")
+        ui.typewriter (f"\nIt appears {armour} is available!")
     
         purch2 = functions.yes_no ("Are you happy with this choice of armour or do you want to keep browsing?\n")
         if purch2 == "yes":
@@ -68,7 +72,7 @@ def main(player):
         elif purch2 == "no":
             continue
     
-    print (f"\nYou choose {armour}!\n")
+    ui.typewriter (f"\nYou choose {armour}!\n")
 
     player.add_item (armour)
     player.armour = armour
@@ -86,28 +90,28 @@ def main(player):
             break
 
     while game_running:
-        print ("You feel different after all this shopping...")
+        ui.typewriter ("You feel different after all this shopping...")
         check = functions.yes_no ("Would you like to check your status?\n")
         if check == "yes":
             player.show_stats()
-            print ()
+            ui.typewriter ()
             break
         elif check == "no":
-            input ("Press Enter to continue.")
+            input(ui.GREY + "Press Enter to continue." + ui.RESET)
             break
 
     while game_running:
         check2 = functions.yes_no ("While you're at it, would you like to check your inventory?\n")
         if check2 == "yes":
             player.show_inventory()
-            print()
-            input ("Press Enter to continue.")
+            ui.typewriter()
+            input(ui.GREY + "Press Enter to continue." + ui.RESET)
             break
         elif check2 == "no":
-            input ("Press Enter to continue.")
+            input(ui.GREY + "Press Enter to continue." + ui.RESET)
             break
          
     while game_running:
         player.change_stat ("experience", 5)
-        print ("\nYou thank the blacksmith and go on your merry way.\n")
+        ui.typewriter ("\nYou thank the blacksmith and go on your merry way.\n")
         break

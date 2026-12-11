@@ -1,6 +1,6 @@
 game_running = True
 
-import random
+import Definitions.UI as ui
 
 import Definitions.characters as characters
 
@@ -11,21 +11,30 @@ import Definitions.combat as combat
 
 
 def main():
-    print ("Welcome, friend!")
-    player_name = input ("What is your name?\n")
+
+    wbyw = functions.yes_no("Before we start, would you like the text to appear letter by letter?\n")
+    if wbyw == "no":
+        ui.TYPEWRITER = False
+    elif wbyw == "yes":
+        ui.TYPEWRITER = True
+
+    print()
+
+    ui.typewriter ("Welcome, friend!")
+    player_name = ui.ask("What is your name?\n")
 
     player = characters.MC (player_name)
 
-    print (f"\nHello, {player.name}!")
+    ui.typewriter (f"\nHello, {player.name}!")
 
 
     print()
 
-    print ("-"*9)
-    print ("CHAPTER 1")
-    print ("-"*9)
+    ui.title("-"*9)
+    ui.title("CHAPTER 1")
+    ui.title("-"*9)
 
-    print ()
+    print()
 
     from Chapter_1 import Scene_1_1
     Scene_1_1.main(player)
@@ -33,14 +42,14 @@ def main():
     from Chapter_1 import Scene_1_2
     Scene_1_2.main(player)
 
-    input ("\nPress Enter to continue.\n")
+    input(ui.GREY + "\nPress Enter to continue.\n" + ui.RESET)
 
     print()
-    print ("-"*9)
-    print ("CHAPTER 2")
-    print ("-"*9)
+    ui.title("-"*9)
+    ui.title("CHAPTER 2")
+    ui.title("-"*9)
 
-    print ()
+    print()
 
     from Chapter_2 import Scene_2_1
     Scene_2_1.main(player)
@@ -48,14 +57,14 @@ def main():
     from Chapter_2 import Scene_2_2
     clues = Scene_2_2.main (player)
 
-    input ("\nPress Enter to continue.\n")
+    input(ui.GREY + "\nPress Enter to continue.\n" + ui.RESET)
 
     print()
-    print ("-"*9)
-    print ("CHAPTER 3")
-    print ("-"*9)
+    ui.title("-"*9)
+    ui.title("CHAPTER 3")
+    ui.title("-"*9)
 
-    print ()
+    print()
 
     from Chapter_3 import Scene_3_1
     Scene_3_1.main(player, clues)
@@ -63,14 +72,14 @@ def main():
     from Chapter_3 import Scene_3_2
     Scene_3_2.main(player, clues)
 
-    input ("\nPress Enter to continue.\n")
+    input(ui.GREY + "\nPress Enter to continue.\n" + ui.RESET)
 
     print()
-    print ("-"*9)
-    print ("CHAPTER 4")
-    print ("-"*9)
+    ui.title("-"*9)
+    ui.title("CHAPTER 4")
+    ui.title("-"*9)
 
-    print ()
+    print()
 
     from Chapter_4 import Scene_4_1
     Scene_4_1.main(player)
