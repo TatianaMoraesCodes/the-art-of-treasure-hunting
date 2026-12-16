@@ -9,8 +9,65 @@ import time
 TYPEWRITER = True
 SPEED = 0.02
 DRAMATIC_PAUSE = 0.8
+paced = True
 
 COLOUR_CODE = re.compile(r"(\033\[[0-9;]*m)")
+
+
+DARK = {
+    "AQUA": "\033[1;38;5;36m",
+    "YELLOW": "\033[38;5;220m",
+    "ORANGE": "\033[38;5;202m",
+    "GREEN": "\033[38;5;118m",
+    "BLUE": "\033[38;5;75m",
+    "PALEGREEN": "\033[1;38;5;151m",
+    "GOLD": "\033[38;5;222m",
+    "GREY": "\033[38;5;245m",
+    "PURPLE": "\033[38;5;135m",
+    "MAROON": "\033[1;38;5;167m",
+    "RED": "\033[1;38;5;197m",
+    "ENEMYRED": "\033[38;5;210m",
+    "RESET": "\033[0m",
+}
+
+
+LIGHT = {
+    "AQUA": "\033[1;38;5;23m",
+    "YELLOW": "\033[38;5;58m",
+    "ORANGE": "\033[38;5;130m",
+    "GREEN": "\033[38;5;29m",
+    "BLUE": "\033[38;5;26m",
+    "PALEGREEN": "\033[1;38;5;22m",
+    "GOLD": "\033[38;5;24m",
+    "GREY": "\033[38;5;242m",
+    "PURPLE": "\033[38;5;91m",
+    "MAROON": "\033[1;38;5;88m",
+    "RED": "\033[1;38;5;161m",
+    "ENEMYRED": "\033[38;5;125m",
+    "RESET": "\033[0m",
+}
+
+
+NO_COLOURS = {name: "" for name in DARK}
+
+def use_palette(palette):
+    global AQUA, YELLOW, ORANGE, GREEN, BLUE, PALEGREEN, GOLD, GREY, PURPLE, MAROON, RED, ENEMYRED, RESET
+    AQUA = palette["AQUA"]
+    YELLOW = palette["YELLOW"]
+    ORANGE = palette["ORANGE"]
+    GREEN = palette["GREEN"]
+    BLUE = palette["BLUE"]
+    PALEGREEN = palette["PALEGREEN"]
+    GOLD = palette["GOLD"]
+    GREY = palette["GREY"]
+    PURPLE = palette["PURPLE"]
+    MAROON = palette["MAROON"]
+    RED = palette["RED"]
+    ENEMYRED = palette["ENEMYRED"]
+    RESET = palette["RESET"]
+
+use_palette(DARK)
+
 
 def typewriter(text="", speed=SPEED, end="\n"):
     if not TYPEWRITER:
@@ -39,62 +96,74 @@ def pause(seconds=None):
         sys.stdout.flush()
         time.sleep(seconds)
 
+def paint(colour, text):
+    return colour + text + RESET
+
+def show(text, speed=SPEED):
+    if paced:
+        typewriter(text, speed, end="")
+        input()
+    else:
+        typewriter(text, speed)
+
+def line(text="", speed=SPEED):
+    # Plain narration
+    show(text, speed)
+
 def ask(question):
-    typewriter(BLUE + question + RESET, end="")
+    typewriter(paint(BLUE, question), end="")
     return input()
-
-AQUA = "\033[1;38;5;36m"
-YELLOW = "\033[38;5;220m"
-ORANGE = "\033[38;5;202m"
-GREEN  = "\033[38;5;118m"
-BLUE = "\033[38;5;75m"
-PALEGREEN = "\033[1;38;5;151m"
-GOLD = "\033[38;5;222m"
-GREY = "\033[38;5;245m"
-PURPLE = "\033[38;5;135m"
-
-RESET = "\033[0m"
 
 
 def player_says(text, speed = SPEED):
-    typewriter(YELLOW + text + RESET, speed)
+    show(paint(YELLOW, text), speed)
 
 def npc_says(text, speed = SPEED):
-    typewriter(ORANGE + text + RESET, speed)
+    show(paint(ORANGE, text), speed)
 
 def reward(text, speed = SPEED):
-    typewriter(GREEN + text + RESET, speed)
+    show(paint(GREEN, text), speed)
 
 def question(text, speed = SPEED):
-    typewriter(BLUE + text + RESET, speed)
+    show(paint(BLUE, text), speed)
 
 def info(text, speed = SPEED):
-    typewriter(GOLD + text + RESET, speed)
+    show(paint(GOLD, text), speed)
 
 def magic(text, speed = SPEED):
-    typewriter(PURPLE + text + RESET, speed)
+    show(paint(PURPLE, text), speed)
 
 def title(text):
-    print(AQUA + text + RESET)
+    if SCREEN_READER and text.strip("-\n ") == "":
+        return
+    print(paint(AQUA, text))
 
 def title2(text):
-    print(PALEGREEN + text + RESET)
+    if SCREEN_READER and text.strip("-\n ") == "":
+        return
+    print(paint(PALEGREEN, text))
 
 def stat(text):
-    print(GOLD + text + RESET)
+    print(paint(GOLD, text))
 
 def hint(text):
-    print(GREY + text + RESET)
+    print(paint(GREY, text))
 
-MAROON = "\033[1;38;5;124m"
-RED  = "\033[1;38;5;160m"
-ENEMYRED = "\033[38;5;210m"
 
 def combat_title(text):
-    print(MAROON + text + RESET)
+    print(paint(MAROON, text))
 
 def danger(text, speed = SPEED):
-    typewriter(RED + text + RESET, speed)
+    show(paint(RED, text), speed)
 
 def enemy_stats(text):
-    print(ENEMYRED + text + RESET)
+    print(paint(ENEMYRED, text))
+
+SCREEN_READER = False
+
+def screen_reader():
+    global SCREEN_READER, paced, TYPEWRITER
+    SCREEN_READER = True
+    paced = False
+    TYPEWRITER = False
+    use_palette(NO_COLOURS)

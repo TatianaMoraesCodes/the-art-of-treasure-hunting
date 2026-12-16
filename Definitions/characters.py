@@ -74,26 +74,24 @@ class MC:
         game_running = True
         while game_running:
             ui.typewriter()
-            inv = functions.yes_no ("Would you like to check your status?\n")
-            if inv == "yes":
+            inv = functions.yes_no ("Would you like to check your status?")
+            if inv == "1":
                 self.show_stats()
                 ui.typewriter()
                 break
-            elif inv == "no":
-                input (ui.GREY + "Press Enter to continue." + ui.RESET)
+            elif inv == "2":
                 ui.typewriter()
                 break
 
     def check_inv (self):
             game_running = True
             while game_running:
-                inv = functions.yes_no ("Would you like to check your inventory?\n")
-                if inv == "yes":
+                inv = functions.yes_no ("Would you like to check your inventory?")
+                if inv == "1":
                     self.show_inventory()
                     ui.typewriter()
                     break
-                elif inv == "no":
-                    input (ui.GREY + "Press Enter to continue." + ui.RESET)
+                elif inv == "2":
                     break
 
 
