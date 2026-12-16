@@ -7,19 +7,15 @@ import Definitions.UI as ui
 def main(player):
     game_running = True
     while game_running:
-        ui.title("." * 50)
         print()
-        ui.typewriter ("You arrive at the local tavern, 'The Pale Wolf'. The smell of food and the sound of music are inviting, and you take a deep breath as you settle at the bar.")
-        drink = ui.ask("\nDo you order a pint or a cup of tea?\n").strip().lower()
-        if drink == "pint":
-            ui.typewriter ("\nGood choice!")
+        ui.line("You arrive at the local tavern, 'The Pale Wolf'. The smell of food and the sound of music are inviting, and you take a deep breath as you settle at the bar.")
+        drink = functions.numbered_answers("\nDo you order a pint or a cup of tea?\n1: Pint\n2: Tea\n", 2)
+        if drink == "1":
+            ui.line("\nGood choice!")
             break
-        elif drink == "tea":
-            ui.typewriter ("\nGood choice!")
+        elif drink == "2":
+            ui.line("\nGood choice!")
             break
-        else:
-            ui.hint("\nSorry, these are the only choices.\n")
-            continue
 
     while game_running:
         player.change_stat ("money", - 3)
@@ -29,28 +25,28 @@ def main(player):
         break
     
     while game_running:
-        ui.typewriter ("\nThe barkeep you're looking for emerges from the kitchen.")
-        choice = functions.yes_no ("Do you call him over or wait until you finish your drink?\n")
-        if choice == "no":
-            ui.typewriter ("\nYou quietly sip and wait for him to approach you.")
+        ui.line("\nThe barkeep you're looking for emerges from the kitchen.")
+        choice = functions.numbered_answers("Do you call him over or wait until you finish your drink?\n1: Call him over\n2: Wait\n", 2)
+        if choice == "2":
+            ui.line("\nYou quietly sip and wait for him to approach you.")
             break
-        elif choice == "yes":
-            ui.typewriter ("\nHe comes over and comments on your choice of beverage. You smile before offering to buy him a drink, but he reminds you that he's working.")
+        elif choice == "1":
+            ui.line("\nHe comes over and comments on your choice of beverage. You smile before offering to buy him a drink, but he reminds you that he's working.")
             break
     
     while game_running:
         ui.npc_says(f"\n'So, what's up, {player.name}?' asks the barkeep.")
-        choice2 = functions.yes_no ("This is your last chance. Do you want to go on with the adventure?\n")
-        if choice2 == "no":
-            ui.typewriter ("\nUnderstandable. You just chat about the weather and go back home. You toss the map away, wondering if the next one to find it will actually go after the treasure.")
+        choice2 = functions.yes_no("This is your last chance. Do you want to go on with the adventure?")
+        if choice2 == "2":
+            ui.line("\nUnderstandable. You just chat about the weather and go back home. You toss the map away, wondering if the next one to find it will actually go after the treasure.")
             functions.gameover()
-        elif choice2 == "yes":
-            ui.typewriter ("\nThe barkeep strokes his beard and furrows his brow when you show him the map.")
+        elif choice2 == "1":
+            ui.line("\nThe barkeep strokes his beard and furrows his brow when you show him the map.")
             break
     
     while game_running:
         ui.npc_says("\n'Yes, that's a map of the woods near my hometown', the barkeep says after considering the piece of parchment.")
         ui.player_says("'And?' you say, apprehensive. 'What's at the X?'")
         ui.npc_says("'Trouble', says the barkeep simply. 'You should get better weapons if you want to go there.'")
-        ui.typewriter ("No matter how much you question him, the barkeep still won't tell you anything, so you decide to heed his advice.")
+        ui.line("No matter how much you question him, the barkeep still won't tell you anything, so you decide to heed his advice.")
         break
