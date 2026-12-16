@@ -51,7 +51,9 @@ The very first question is **"Are you using a screen reader?"**
 ### Numbered answers everywhere
 
 **Before:** most answers were typed words like `left`, `sneak` or `yes`.
+
 **Now:** every choice is a numbered list, always in the same format (`1: Left`, `2: Right`), and the question comes _after_ the options, so it's the last thing you read or hear before answering.
+
 **Who it helps:** people with dyslexia or motor disabilities, screen reader users, and anyone who'd rather not type.
 
 ### Screen reader mode
@@ -90,7 +92,7 @@ The game starts in plain text: no colours, no typewriter. The extras only switch
 ## 🧪 How I tested it
 
 - **Automated playthroughs:** a test script played every possible route through the game (1,296 of them) in screen reader mode and in every combination of the other settings: almost 17,000 games, with no crashes. It also checked that screen reader mode never outputs a colour code or a decorative line, and that silly answers like `banana` or `99` are handled politely.
-- **Screen reader testing:** From what I could test, it works fine with NVDA, but I'd always appreciate more the input of screen reader users!
+- **Screen reader testing:** From what I could test, it works fine with NVDA, but I'd always appreciate more input of screen reader users!
 
 I built this with help from Claude (an AI assistant), which served as my teacher and code tester. The design decisions, logic and story are mine.
 
